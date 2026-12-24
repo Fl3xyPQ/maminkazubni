@@ -12,7 +12,7 @@
 :root{--sign:"Sofia Sign","Arial Narrow",sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;background:var(--paper)}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgb(17 82 122/.15);background:var(--paper)}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;background:var(--paper);color:var(--ink);font:400 1.1875rem/1.55 "Sofia Sans",Verdana,sans-serif}
 main{flex:1 0 auto;display:flex;flex-direction:column}
 main>*{flex:none}
@@ -23,7 +23,9 @@ p{margin:0 0 .75em;max-width:60ch}
 a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
-.wrap{width:min(100% - 2.5rem,76rem);margin-inline:auto}
+/* Free space at the sides; beside the notch of a phone held sideways it grows */
+:root{--side:max(1.25rem,env(safe-area-inset-left),env(safe-area-inset-right))}
+.wrap{width:min(100% - 2*var(--side),76rem);margin-inline:auto}
 .phone{white-space:nowrap;font-weight:700}
 .phone-big{font:700 3.25rem/1.1 var(--sign);text-decoration:none}
 .phone-big:hover{text-decoration:underline}
@@ -34,7 +36,7 @@ a:hover{text-decoration-thickness:2px}
 .draft{margin:0;max-width:none;padding:.4rem 1.25rem;background:var(--deep);color:#fff;font-size:1rem;text-align:center}
 
 /* Header sits on the wall */
-.top{background:var(--wall);display:flex;flex-wrap:wrap;align-items:end;gap:.75rem 2rem;padding:1.75rem max(1.25rem,calc((100% - 76rem)/2)) 1.5rem}
+.top{background:var(--wall);display:flex;flex-wrap:wrap;align-items:end;gap:.75rem 2rem;padding:1.75rem max(var(--side),calc((100% - 76rem)/2)) 1.5rem}
 .name{margin-right:auto;color:inherit;text-decoration:none;line-height:1.2}
 .name b{display:block;font:700 1.875rem/1 var(--sign)}
 .top ul{display:flex;flex-wrap:wrap;gap:.25rem 2rem;list-style:none;margin:0;padding:0}
@@ -76,7 +78,7 @@ a:hover{text-decoration-thickness:2px}
 .plate-sub{font:500 1.25rem/1.3 "Sofia Sans",sans-serif}
 .plate-small{justify-content:center;padding:2rem 2.5rem;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .plate-small b{font:700 clamp(2.25rem,4.2vw,3.25rem)/1 var(--sign)}
-.plate-small:hover{transform:translateY(-3px)}
+@media (hover:hover){.plate-small:hover{transform:translateY(-3px)}}
 .plate-small:active{transform:translateY(1px)}
 .plate-white{--face:var(--glaze);--letters:var(--link)}
 .plate-red{--face:var(--glaze);--letters:var(--alert)}
@@ -104,7 +106,10 @@ a:hover{text-decoration-thickness:2px}
 .today th{font-weight:700}
 .today .bar{color:#fff;font-weight:600}
 .today .bar::before{background:var(--enamel)}
-.now{position:absolute;inset-block:-.3rem;width:3px;background:var(--alert);outline:2px solid var(--paper)}
+/* The present moment: a mark above and below the bar, so it never covers the hours */
+.now{position:absolute;inset-block:-.3rem;width:3px}
+.now::before,.now::after{content:"";position:absolute;inset:0 0 auto;height:.75rem;background:var(--alert);outline:2px solid var(--paper)}
+.now::after{inset:auto 0 0}
 .ticks{padding-left:6.75rem;font-size:1rem}
 .ticks div{position:relative;height:1.75rem;margin-top:.5rem;border-top:1px solid var(--line);padding-top:.35rem}
 .ticks span{position:absolute;transform:translateX(-50%)}
@@ -154,9 +159,9 @@ main>.page-head{background:var(--wall)}
 .split p+h2{margin-top:2.5rem}
 .text h2{margin:2.5rem 0 .6rem}
 .button{display:inline-block;background:var(--enamel);color:#fff;font-weight:600;text-decoration:none;padding:.75rem 1.4rem;border-radius:4px;white-space:nowrap;transition:background-color .25s}
-.button:hover{background:var(--deep)}
+@media (hover:hover){.button:hover{background:var(--deep)}}
 .button-red{background:var(--alarm)}
-.button-red:hover{background:color-mix(in srgb,var(--alarm),#000 20%)}
+@media (hover:hover){.button-red:hover{background:color-mix(in srgb,var(--alarm),#000 20%)}}
 
 .alarm{border-left:6px solid var(--alert);background:var(--card);padding:1.1rem 1.5rem;max-width:none;margin-bottom:3.5rem}
 .alarm b{color:var(--alert)}
@@ -221,7 +226,7 @@ main>.page-head{background:var(--wall)}
 /* Phone button: a desk phone on an enamel button, with the time somebody will answer */
 .call{display:inline-flex;align-items:center;gap:1rem;max-width:100%;padding:.55rem 1.5rem .55rem .6rem;border-radius:8px;background:var(--enamel);color:#fff!important;text-decoration:none;line-height:1.2;
   box-shadow:inset 0 1px 1px rgb(255 255 255/.45),inset 0 -2px 4px color-mix(in srgb,var(--deep) 40%,transparent),0 12px 18px -12px color-mix(in srgb,var(--deep) 75%,transparent);transition:background-color .25s,transform .2s}
-.call:hover{background:var(--deep)}
+@media (hover:hover){.call:hover{background:var(--deep)}}
 .call:active{transform:translateY(1px)}
 .call-icon{display:grid;place-items:center;flex:none;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--accent);color:#0f2b3c}
 .call-text>*{display:block}
@@ -311,6 +316,9 @@ main>.page-head{background:var(--wall)}
 .plinth p{margin:0}
 .plinth a{color:#fff}
 
+/* Phones only: the signs again, within reach of the thumb */
+.dock{display:none}
+
 /* Draft only: try out states of the site */
 .try-out{position:fixed;z-index:8;right:1rem;bottom:1rem;width:min(18rem,calc(100% - 2rem));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 6px rgb(0 0 0/.2),0 18px 40px -12px rgb(0 0 0/.45);font-size:1rem;line-height:1.3}
 .try-out:not([open]){width:auto}
@@ -323,6 +331,13 @@ main>.page-head{background:var(--wall)}
 .try-out p{margin:.4rem .5rem .2rem}
 .try-out hr{border:0;border-top:1px solid var(--line);margin:.5rem}
 
+
+/* Fingers need more room than a mouse: links answer around the lettering too, the look stays the same */
+@media (pointer:coarse){
+  .top nav a,.phone,.visit a,.alarm a,.plinth a,.practice p a{position:relative}
+  :is(.top nav a,.phone,.visit a,.alarm a,.plinth a,.practice p a)::after{content:"";position:absolute;inset:-.7rem -.35rem}
+  .top nav a::after{inset:-.25rem -.4rem}
+}
 
 /* Pages flow into one another; the hours sign travels between them */
 @media (prefers-reduced-motion:no-preference){
@@ -357,7 +372,7 @@ main>.page-head{background:var(--wall)}
   .page{padding:2.75rem 0 4.5rem}
   .alarm{margin-bottom:2.25rem}
   .visit .photo-wide{min-height:18rem}
-  .visit-text{grid-column:auto;padding:2.5rem 1.25rem}
+  .visit-text{grid-column:auto;padding:2.5rem var(--side)}
   .where{position:relative;top:0;order:-1}
   .slip ul{padding:1rem 1.5rem}
   .slip li{flex-wrap:nowrap}
@@ -384,5 +399,125 @@ main>.page-head{background:var(--wall)}
   .tooth{width:4.25rem;height:4.25rem}
   .advice{padding-left:0}
 }
+/* A long date on the big sign ("28. listopadu") gets smaller lettering, so it always stays inside the frame */
+@supports (width:1cqi){
+  .plate-main{container-type:inline-size}
+  .plate-main .plate-big{font-size:min(clamp(6rem,19vw,15.5rem),100cqi/(var(--chars,8)*.325))}
+  @media (max-width:60rem){.plate-main .plate-big{font-size:min(clamp(4rem,24.5vw,13rem),100cqi/(var(--chars,8)*.325))}}
+}
+@media (max-width:60rem){
+  /* Draft only: at the very end of the page, where it covers nothing */
+  .try-out,.try-out:not([open]){position:static;z-index:auto;width:auto;border-width:1px 0 0;border-radius:0;box-shadow:none;background:var(--tint)}
+  .try-out[open] .fold{max-height:none}
+}
+/* Phones held sideways and small tablets: the small signs hang beside the big one, as on a large screen */
+@media (min-width:40.01rem) and (max-width:60rem){
+  .signs{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.1rem}
+  .plate-main{grid-row:1/3}
+  .signs .plate-small{padding:1.4rem 1.6rem}
+  .signs .plate-small .cords{display:block}
+  .signs .plate-small+.plate-small .cords{height:calc(1.1rem + 28px)}
+  .visit{grid-template-columns:1.4fr 1fr}
+  .visit-plain{grid-template-columns:1fr}
+  .practice{grid-template-columns:1fr 1.2fr;gap:2.5rem}
+  .photo-pair{grid-template-columns:1.6fr 1fr;gap:1.1rem}
+  .plinth .wrap{grid-template-columns:repeat(3,auto)}
+}
+@media (min-width:40.01rem) and (max-height:30rem){
+  .wall{padding-top:.75rem}
+  .top{padding-block:.9rem .6rem}
+  .plate-main{padding-block:1.75rem 1.5rem}
+  .plate-main .plate-big{font-size:min(clamp(4rem,34vh,8.5rem),100cqi/(var(--chars,8)*.325))}
+}
+
+/* Phones. The two small signs hang side by side below the big one, so what matters fits on the first screen */
+@media (max-width:40rem){
+  .roomy{display:none}
+  h2{font-size:2rem}
+  .top{padding-block:1rem .5rem;row-gap:.35rem}
+  .draft{padding-inline:.75rem;font-size:.9375rem}
+  .wall{padding:1rem 0 1.75rem}
+  .signs{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem .85rem}
+  .plate-main{grid-column:1/-1;z-index:1;padding:2.1rem 1.9rem 1.9rem}
+  .signs .plate-small{justify-content:start;padding:1.5rem 1.35rem 1.4rem}
+  .signs .plate-small b{font-size:clamp(1.5rem,8vw,2.125rem)}
+  .signs .plate-small span{margin-top:.3rem;font-size:1rem;line-height:1.3}
+  :is(.signs .plate,.page-head .plate-mini)::before{inset:11px}
+  :is(.signs .plate,.page-head .plate-mini)::after{background-size:24px 24px}
+  .plate-main>.cords{left:11px;right:11px;bottom:calc(100% - 11px)}
+  .signs .plate-small .cords,.signs .plate-small+.plate-small .cords{display:block;left:11px;right:11px;bottom:calc(100% - 11px);height:34rem}
+  .notice{padding:1rem 1.15rem;gap:.4rem}
+  .notice-when{font-size:1.5rem}
+
+  .week-section{gap:2.5rem;padding:2.5rem 0}
+  .week-section h2{margin-bottom:1rem}
+  .track{height:2.25rem}
+  .shut{line-height:2rem}
+  .closures{margin-bottom:1rem}
+  .closures li{padding:.65rem 0}
+  .closures b{font-size:1.5rem}
+  .busy{margin-top:1.25rem}
+  .busy summary,.answers summary{font-size:1.1875rem}
+  .answers{gap:.75rem;padding:2.5rem 0 3rem}
+  .answers summary{padding:.95rem 0}
+
+  .page-head{padding:.75rem 0 1.5rem}
+  .page-head .wrap{gap:1.15rem}
+  .page-head h1{font-size:3.125rem}
+  .lead{margin-top:.6rem;font-size:1.1875rem;line-height:1.4}
+  .page-head .plate-mini{flex-flow:row wrap;align-items:baseline;column-gap:.7rem;padding:1.35rem 1.5rem 1.2rem}
+  .page-head .plate-mini .plate-label{flex:0 0 100%;font-size:1.25rem}
+  .page-head .plate-mini .plate-big{margin:.08em 0 0 -.02em;font-size:2.75rem}
+  .page-head .plate-mini .plate-sub{font-size:1rem}
+  .page{padding:2rem 0 3rem}
+
+  /* First the trouble, then where to go; the bar below leads there from the start */
+  .alarm{margin-bottom:1.5rem;padding:.9rem 1.15rem}
+  .pain{gap:2.25rem}
+  .where{order:0;padding:2.25rem 1.9rem 1.9rem}
+  .symptoms summary{padding:.6rem 0;font-size:1.625rem}
+  .tooth{width:3.5rem;height:3.5rem}
+  .advice{padding-bottom:1.4rem}
+  main:has(.pain) .visit .photo,main:has(.prices) .visit{display:none} /* nobody in pain needs a picture; the bar already offers both links */
+
+  .slip ul{padding:.5rem 1.35rem}
+  .slip li{gap:1rem;padding:1rem 0}
+  .slip li b{font-size:1.75rem}
+  .slip .button{padding-block:.7rem}
+  .stub{padding:1.9rem 1.35rem}
+  .stub p+h2,.stub .call+h2{margin-top:1.5rem}
+  .prices th,.prices td{padding:.85rem 0}
+  .prices th b,.prices td{font-size:1.625rem}
+  .split{gap:2.25rem}
+  .plain{columns:2;column-gap:1.5rem}
+  .plain li{break-inside:avoid}
+
+  /* Address and phone first. The rooms are leafed through sideways */
+  .practice{gap:2rem}
+  .practice .photo{order:1;aspect-ratio:1}
+  .practice :is(p,.call)+h2{margin-top:1.75rem}
+  .photo-pair{display:flex;gap:.75rem;margin:.75rem calc(var(--side)*-1) 0;padding-inline:var(--side);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--side);scrollbar-width:none}
+  .photo-pair::-webkit-scrollbar{display:none}
+  .photo-pair .photo{flex:0 0 84%;height:15rem;scroll-snap-align:start}
+  .photo-pair .photo:only-child{flex-basis:100%}
+  .visit .photo-wide{min-height:0;height:13rem}
+  .visit-text{padding-block:1.75rem 2rem}
+  .visit h2{font-size:2.125rem;margin-bottom:.6rem}
+
+  .plinth{padding:2rem 0}
+  .plinth .wrap{gap:1.1rem}
+  :root:has(.dock){--dock:calc(3.9rem + env(safe-area-inset-bottom));scroll-padding-bottom:calc(var(--dock) + .75rem)}
+  body>:last-child:not(.dock),.plinth:has(+.dock:last-child){padding-bottom:calc(2rem + var(--dock,0rem))}
+  .dock{position:fixed;z-index:6;inset:auto 0 0;display:flex;visibility:hidden;min-height:var(--dock);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--card);border-top:.35rem solid var(--enamel);box-shadow:0 -10px 24px -14px color-mix(in srgb,var(--deep) 60%,transparent)}
+  .dock.shown{visibility:visible}
+  .dock a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:.35rem .25rem;text-align:center;text-decoration:none}
+  .dock a+a{border-left:1px solid var(--line)}
+  .dock b{font:700 1.5rem/1.1 var(--sign);word-spacing:.05em;white-space:nowrap}
+  .dock span{font-size:.9375rem;line-height:1.25}
+  .dock .dock-red{color:var(--alert)}
+  .dock .dock-red span{color:var(--ink)}
+  .dock a:active{background:var(--tint)}
+}
+@media (max-width:22.4rem){.top ul{gap:0 .7rem;font-size:.9375rem}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
-@media print{.top nav,.me,.draft,.try-out,.plate::after,.visit{display:none}.wall,.top,.page-head{background:none}}
+@media print{.top nav,.me,.dock,.draft,.try-out,.plate::after,.visit{display:none}.wall,.top,.page-head{background:none}}

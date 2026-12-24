@@ -1,5 +1,5 @@
 import {
-  DAYS, plate, status, painRoute, reopening, announcedClosure, upcomingClosures, upcomingChanges, changeText,
+  DAYS, plate, signLength, status, painRoute, reopening, announcedClosure, upcomingClosures, upcomingChanges, changeText,
   addDays, pragueNow, weekday, showDate,
   toMinutes, showTime, showRange, phoneHours, shortDay,
 } from '../public/assets/status.js';
@@ -97,12 +97,15 @@ export function renderPage(file, data, now, busy = {}, { setup = false, staff = 
 <meta charset="utf-8">${now ? '' : `
 <meta http-equiv="Content-Security-Policy" content="${CSP}; form-action 'none'">
 <meta name="referrer" content="no-referrer">`}
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(about)}">
 ${site && page.about ? forSharing(file, data, site, title, about) : ''}
 ${draft || atEntry ? '<meta name="robots" content="noindex">' : ''}
+<meta name="theme-color" content="${draft ? '#0a3a58' : '#b7dbd7'}">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/json" id="live-data">${live}</script>
@@ -114,7 +117,7 @@ ${page.script ? `<script type="module" src="assets/${page.script}"></script>` : 
 </head>
 <body>
 <a class="skip" href="#obsah">Přejít na obsah</a>
-${draft ? '<p class="draft">Pracovní verze webu. Údaje se značkou <span class="sample">ukázka</span> ještě nejsou ověřené.</p>' : ''}
+${draft ? '<p class="draft"><span class="roomy">Pracovní verze webu. </span>Údaje se značkou <span class="sample">ukázka</span> ještě nejsou ověřené.</p>' : ''}
 <header class="top">
   <a class="name" href="index.html"><b>${esc(p.name)}</b><span>zubní ordinace ${esc(p.town)}</span></a>
   <nav aria-label="Hlavní"><ul>${nav}</ul></nav>${staff ? `
@@ -131,6 +134,7 @@ ${page.render(data, now, atEntry ? setup : busy)}
     ${now && !atEntry && !staff ? `<a class="staff" href="sprava" title="Vstup pro ordinaci" aria-label="Vstup pro ordinaci">${key()}</a>` : ''}
   </div>
 </footer>
+${atEntry || file === 'ukazka.html' ? '' : dock(data, now, file)}
 ${draft ? tryOutPanel(now) : ''}
 </body>
 </html>`;
@@ -154,6 +158,17 @@ function forSharing(file, d, site, title, about) {
   return tags.join('\n');
 }
 
+/** Phones only: the signs stay within reach of the thumb once they have scrolled away.
+    The phone is offered only while somebody picks it up. With a toothache the one thing needed is where to go. */
+function dock(d, now, file) {
+  const links = file === 'bolest.html'
+    ? '<a class="dock-red" href="#kam" data-to-where><b>Kam teď jít</b><span data-dock-route></span></a>'
+    : [['bolest.html', 'Bolí mě zub', ' class="dock-red"'], ['objednani.html', 'Objednat se', '']].filter(([f]) => f !== file)
+      .map(([f, text, cls]) => `<a${cls} href="${f}"><b>${text}</b></a>`).join('')
+      + `<a href="${tel(d.practice.phone)}" data-dock-call${now && phoneHours(d, now).open ? '' : ' hidden'}><b>Zavolat</b></a>`;
+  return `<nav class="dock" aria-label="Rychlé volby" data-dock>${links}</nav>`;
+}
+
 /** Signed-in staff only: a person beside the menu, straight to the staff form. Everyone else gets the quiet key in the footer. */
 const me = '<a class="me" href="sprava" title="Správa webu, jste přihlášeni" aria-label="Správa webu, jste přihlášeni"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="18.5" r="7"/><path d="M10 39.5c2-7 7.5-10 14-10s12 3 14 10"/></svg></a>';
 
@@ -172,7 +187,7 @@ const fold = (html) => `<div class="fold"><div class="fold-in">${html}</div></di
 
 const cords = '<i class="cords" aria-hidden="true"></i>';
 const plateText = (v) => `${cords}<span class="plate-label" data-plate-label>${esc(v.label)}</span>
-      <span class="plate-big" data-plate-big>${esc(v.big)}</span>
+      <span class="plate-big" data-plate-big style="--chars:${signLength(v.big)}">${esc(v.big)}</span>
       <span class="plate-sub" data-plate-sub>${esc(v.sub)}</span>`;
 const plateNow = (d, now) => (now ? plate(d, now) : { state: 'closed', label: 'Ordinační dobu', big: 'najdete zde', sub: '' });
 
@@ -338,7 +353,7 @@ function pain(d, now) {
       </details>`).join('')}
       <p class="small">${d.confirmed.advice ? 'Rady schválila MUDr. Eva Vyhnalová. ' : `Rady čekají na schválení lékařkou.${mark(d, 'advice')} `}Nenahrazují vyšetření.</p>
     </div>
-    <aside class="plate where" aria-label="Kam se obrátit">
+    <aside class="plate where" id="kam" tabindex="-1" aria-label="Kam se obrátit">
       <div data-route="practice"${hide('practice')}>
         <h2>Dnes vás ošetříme u nás</h2>
         ${link
@@ -370,7 +385,7 @@ function booking(d, now) {
       ${d.booking.services.map((s) => {
     const link = bookingLink(d, s);
     return `<li><div><b>${esc(s.name)}</b><span>asi ${s.minutes} minut</span></div>
-        <a class="button${s.urgent ? ' button-red' : ''}" href="${link ? esc(link) : tel(d.practice.phone)}"${link ? ' rel="noopener"' : ''} aria-label="${link ? 'Vybrat termín' : 'Zavolat'}: ${esc(s.name)}">${link ? 'Vybrat termín' : `${handset}Zavolat`}</a></li>`;
+        <a class="button${s.urgent ? ' button-red' : ''}" href="${link ? esc(link) : tel(d.practice.phone)}"${link ? ' rel="noopener"' : ''} aria-label="${link ? 'Vybrat termín' : 'Zavolat'}: ${esc(s.name)}">${link ? 'Vybrat<span class="roomy"> termín</span>' : `${handset}Zavolat`}</a></li>`;
   }).join('')}
     </ul>
     <div class="stub">

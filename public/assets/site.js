@@ -1,6 +1,6 @@
 // Keeps the plate, notices and pain routing correct while the page is open.
 import { changePlate, intro, start as startMotion } from './motion.js';
-import { plate, status, painRoute, reopening, phoneHours, announcedClosure, showRange, weekday, pragueNow, toMinutes } from './status.js';
+import { plate, signLength, status, painRoute, reopening, phoneHours, announcedClosure, showRange, weekday, pragueNow, toMinutes } from './status.js';
 
 const data = JSON.parse(document.getElementById('live-data').textContent);
 const $ = (sel) => document.querySelector(sel);
@@ -22,6 +22,7 @@ function update() {
       sign.dataset.state = v.state;
       set('[data-plate-label]', v.label);
       set('[data-plate-big]', v.big);
+      $('[data-plate-big]').style.setProperty('--chars', signLength(v.big));
       set('[data-plate-sub]', v.sub);
     };
     if (sign.dataset.live && sign.dataset.state !== v.state) changePlate(sign, write); else write();
@@ -63,6 +64,9 @@ function update() {
     el.querySelector('[data-call-hours]').textContent = phone.text;
   });
 
+  const dockCall = $('[data-dock-call]');
+  if (dockCall) dockCall.hidden = !phone.open;
+
   const week = $('.week');
   if (week) {
     week.querySelectorAll('tr').forEach((tr) => {
@@ -92,6 +96,7 @@ function update() {
     const next = reopening(data, now);
     set('[data-reopening]', next && `U nás otevíráme ${next}.`);
     const sub = s.plan.closure?.substitute;
+    set('[data-dock-route]', { practice: 'Ošetříme vás u nás', substitute: `Zastupuje nás ${sub?.name}`, emergency: 'Máme zavřeno, pomůže pohotovost' }[route]);
     if (route === 'substitute') {
       const name = document.createElement('b');
       name.textContent = sub.name;
@@ -117,6 +122,7 @@ document.querySelector('[data-preview-state]')?.addEventListener('click', () => 
     if ((status(data, new Date(Date.now() + shift)).state === 'open') !== open) break;
   }
   window.previewShift = shift;
+  if ($('[data-plate]').getBoundingClientRect().bottom < 0) scrollTo({ top: 0 }); // the sign is what changes
   sessionStorage.setItem('previewShift', shift);
   update();
 });

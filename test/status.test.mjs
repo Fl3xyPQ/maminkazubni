@@ -135,6 +135,15 @@ test('the key is for visitors, the person only for signed-in staff, neither on t
   }
 });
 
+test('the bar for phones offers a call only while somebody answers', () => {
+  const dock = (f, when) => /<nav class="dock"[\s\S]*?<\/nav>/.exec(renderPage(f, D, when))?.[0];
+  assert.ok(!/data-dock-call hidden/.test(dock('index.html', at('2026-12-09T10:00+01:00'))));
+  for (const when of [at('2026-12-26T10:00+01:00'), null]) assert.match(dock('index.html', when), /data-dock-call hidden/);
+  assert.ok(!dock('objednani.html', null).includes('objednani.html'));
+  assert.match(dock('bolest.html', null), /href="#kam"/);
+  assert.match(renderPage('bolest.html', D, null), /id="kam"/);
+  assert.equal(dock('ukazka.html', null), undefined);
+});
 test('one-day changes are announced ahead', () => {
   const d = { ...D, changes: [{ date: '2027-01-15', intervals: [] }, { date: '2027-01-08', intervals: [['08:00', '10:00'], ['11:00', '12:30']] }, { date: '2026-12-28', intervals: [['08:00', '09:00']] }] };
   // The one inside the vacation never applies, so it is not announced either.

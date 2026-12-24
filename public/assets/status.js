@@ -85,6 +85,9 @@ export function status(data, date = new Date()) {
   return { state, iso, minutes, plan, current, next };
 }
 
+/** Roughly how many letters wide the big word is, so the sign can size it. Words with a capital and no spaces run wider. */
+export const signLength = (big) => big.length + (/[\d\s]/.test(big) ? 0 : 1);
+
 /** The words on the plate. */
 export function plate(data, date = new Date()) {
   const s = status(data, date);

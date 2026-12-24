@@ -21,7 +21,7 @@ button:disabled{opacity:.55;cursor:default}
 .preview{position:sticky;top:1.5rem}
 .preview .plate{padding:2rem 1.9rem;min-height:12rem;justify-content:center}
 .preview .plate-label{font-size:1.4rem}
-.preview .plate-big{font-size:4.75rem}
+.preview .plate-big{font-size:4.2rem}
 .preview .plate-sub{font-size:1rem}
 .preview>p{margin-bottom:.6rem;font-weight:600}
 .door{margin:1.25rem 0 0}
