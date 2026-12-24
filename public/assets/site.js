@@ -91,10 +91,8 @@ function update() {
     routes.forEach((el) => {
       el.hidden = !(el.dataset.route === route || (route === 'substitute' && el.dataset.route === 'emergency'));
     });
-    const heading = $('[data-route="emergency"] h2');
-    if (heading) heading.firstChild.textContent = route === 'substitute' ? 'O víkendu a ve svátek ' : 'Máme zavřeno ';
     const next = reopening(data, now);
-    set('[data-reopening]', next && `U nás otevíráme ${next}.`);
+    set('[data-reopening]', next && `Otevíráme ${next}.`);
     const sub = s.plan.closure?.substitute;
     set('[data-dock-route]', { practice: 'Ošetříme vás u nás', substitute: `Zastupuje nás ${sub?.name}`, emergency: 'Máme zavřeno, pomůže pohotovost' }[route]);
     if (route === 'substitute') {

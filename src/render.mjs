@@ -96,7 +96,7 @@ export function renderPage(file, data, now, busy = {}, { setup = false, staff = 
 <head>
 <meta charset="utf-8">${now ? '' : `
 <meta http-equiv="Content-Security-Policy" content="${CSP}; form-action 'none'">
-<meta name="referrer" content="no-referrer">`}
+<meta name="referrer" content="same-origin">`}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(about)}">
@@ -185,6 +185,8 @@ function tryOutPanel(now) {
 
 const fold = (html) => `<div class="fold"><div class="fold-in">${html}</div></div>`;
 
+/** Shows on phones that a sign is a button. A mouse finds out by itself. */
+const go = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>';
 const cords = '<i class="cords" aria-hidden="true"></i>';
 const plateText = (v) => `${cords}<span class="plate-label" data-plate-label>${esc(v.label)}</span>
       <span class="plate-big" data-plate-big style="--chars:${signLength(v.big)}">${esc(v.big)}</span>
@@ -220,8 +222,8 @@ function entry(d, now, setup) {
   <h2>Jste tu jako pacient? Tudy, prosím</h2>
   <div class="ways">
     <a class="plate plate-mini" href="index.html" data-plate data-state="${v.state}">${plateText(v)}</a>
-    <a class="plate plate-small plate-red" href="bolest.html"><b>Bolí mě zub</b><span>Co udělat hned a kam jít</span></a>
-    <a class="plate plate-small plate-white" href="objednani.html"><b>Objednat se</b><span>Termín pro naše pacienty</span></a>
+    <a class="plate plate-small plate-red" href="bolest.html"><b>Bolí mě zub</b><span class="long">Co udělat hned a kam jít</span><span class="short">Co udělat hned</span>${go}</a>
+    <a class="plate plate-small plate-white" href="objednani.html"><b>Objednat se</b><span class="long">Termín pro naše pacienty</span><span class="short">Pro naše pacienty</span>${go}</a>
   </div>
 </div></section>`;
 }
@@ -291,8 +293,8 @@ function home(d, now, busy) {
     <h1 class="plate plate-main" data-plate data-state="${v.state}">
       ${plateText(v)}
     </h1>
-    <a class="plate plate-small plate-red" href="bolest.html">${cords}<b>Bolí mě zub</b><span>Co udělat hned a kam jít</span></a>
-    <a class="plate plate-small plate-white" href="objednani.html">${cords}<b>Objednat se</b><span>Termín pro naše pacienty</span></a>
+    <a class="plate plate-small plate-red" href="bolest.html">${cords}<b>Bolí mě zub</b><span class="long">Co udělat hned a kam jít</span><span class="short">Co udělat hned</span>${go}</a>
+    <a class="plate plate-small plate-white" href="objednani.html">${cords}<b>Objednat se</b><span class="long">Termín pro naše pacienty</span><span class="short">Pro naše pacienty</span>${go}</a>
     ${closureNotice(d, now ? announcedClosure(d, now) : null)}
     ${changeNotice(d, now)}
   </div>
@@ -347,7 +349,7 @@ function pain(d, now) {
   <p class="alarm"><b>Volejte <a href="tel:155">155</a> hned, když:</b> ${redFlags}</p>
   <div class="pain">
     <div class="symptoms">
-      ${advice.map((a) => `<details name="potize" id="${a.id}">
+      ${advice.map((a) => `<details id="${a.id}">
         <summary>${a.icon}<span>${a.title}</span></summary>
         <div class="fold"><div class="fold-in advice"><ul>${a.now.map((x) => `<li>${x}</li>`).join('')}</ul><p><b>Pozor:</b> ${a.avoid}</p></div></div>
       </details>`).join('')}
@@ -357,18 +359,17 @@ function pain(d, now) {
       <div data-route="practice"${hide('practice')}>
         <h2>Dnes vás ošetříme u nás</h2>
         ${link
-    ? `<p><a class="button" href="${esc(link)}" rel="noopener">Vybrat akutní termín</a></p><p>Nenašli jste volný termín?</p>${callButton(d, now)}`
+    ? `<p><a class="button" href="${esc(link)}" rel="noopener">Vybrat akutní termín</a></p>${callButton(d, now)}`
     : `<p>Zavolejte a domluvíme se.</p>${callButton(d, now)}`}
       </div>
       <div data-route="substitute"${hide('substitute')}>
-        <h2>Máme zavřeno, zastoupí nás${mark(d, 'closures')}</h2>
+        <h2>Zastoupí nás${mark(d, 'closures')}</h2>
         <p data-route-sub>${s?.name ? person(s) : 'Zástup najdete na úvodní stránce.'}</p>
       </div>
       <div data-route="emergency"${route === 'practice' ? ' hidden' : ''}>
-        <h2>${route === 'substitute' ? 'O víkendu a ve svátek' : 'Máme zavřeno'}${mark(d, 'emergency')}</h2>
-        <p>${person(d.emergency)}</p>
-        <p>${esc(d.emergency.hours)}</p>
-        <p data-reopening>${now && route !== 'practice' ? `U nás otevíráme ${esc(reopening(d, now))}.` : ''}</p>
+        <h2>Pohotovost${mark(d, 'emergency')}</h2>
+        <p>${esc(d.emergency.hours)}<br>${person(d.emergency)}</p>
+        <p data-reopening>${now && route !== 'practice' ? `Otevíráme ${esc(reopening(d, now))}.` : ''}</p>
       </div>
     </aside>
   </div>

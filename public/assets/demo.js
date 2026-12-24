@@ -1,6 +1,7 @@
 // Draft only: a trial of the booking steps. Free times are made up and nothing leaves the page.
 import { openDays, showDate, weekday, toMinutes, showTime, DAYS, pragueNow } from './status.js';
 import { toTime } from './day.js';
+import { celebrate, TOOTH } from './motion.js';
 
 const data = JSON.parse(document.getElementById('live-data').textContent);
 const form = document.getElementById('demo');
@@ -69,12 +70,25 @@ form.replaceChildren(
 showTimes();
 update();
 
+/** A tooth with a tick on an enamel disc. As it stands here it is finished; the movement only leads to it. */
+const RAYS = Array.from({ length: 10 }, (_, i) => { const a = (i * Math.PI) / 5, at = (r) => `${(60 + r * Math.sin(a)).toFixed(1)} ${(60 - r * Math.cos(a)).toFixed(1)}`; return `<path pathLength="1" d="M${at(50)}L${at(64)}"/>`; }).join('');
+const DONE = `<svg class="done-picture" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="done-clip"><circle cx="60" cy="60" r="44"/></clipPath></defs>
+  <g class="done-rays">${RAYS}</g><circle class="done-disc" cx="60" cy="60" r="44"/>
+  <g clip-path="url(#done-clip)"><g transform="translate(60 61) scale(.86) translate(-60 -56.5)"><path class="done-tooth" d="${TOOTH}"/></g></g>
+  <g transform="translate(60 61) scale(.86) translate(-60 -56.5)"><path class="done-tick" pathLength="1" d="M47 45L56.500 54.500L74.500 35"/></g></svg>`;
+
 form.onsubmit = (e) => {
   e.preventDefault();
-  const heading = el('h2', { textContent: 'Takhle vypadá hotovo', tabIndex: -1 });
-  form.replaceChildren(el('div', { class: 'demo-done' }, heading,
-    el('p', { textContent: `${data.services[pick.service].name}, ${dayName(pick.iso)} v ${showTime(pick.time)}.` }),
+  const heading = el('h2', { textContent: 'Hotovo, zatím nanečisto', tabIndex: -1 });
+  const done = el('div', { class: 'demo-done', innerHTML: DONE });
+  const picture = done.firstElementChild;
+  done.append(heading,
+    el('p', { class: 'demo-when', textContent: `${data.services[pick.service].name}, ${dayName(pick.iso)} v ${showTime(pick.time)}.` }),
     el('p', { textContent: 'Doopravdy by se teď termín objevil v kalendáři ordinace. Potvrdí ho sama, nebo automaticky, podle nastavení v XDENTu.' }),
-    el('p', {}, el('a', { href: 'objednani.html', textContent: 'Zpět na objednání' }))));
-  heading.focus();
+    el('p', {}, el('a', { href: 'objednani.html', textContent: 'Zpět na objednání' })));
+  form.replaceChildren(done);
+  form.scrollIntoView({ block: 'nearest' }); // the form was longer than this answer
+  if (form.getBoundingClientRect().top < 0) form.scrollIntoView();
+  heading.focus({ preventScroll: true });
+  celebrate(picture);
 };

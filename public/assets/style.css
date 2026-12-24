@@ -67,7 +67,8 @@ a:hover{text-decoration-thickness:2px}
 .plate[data-state=closed]{--face:var(--glaze);--letters:var(--link)}
 /* Signs hang on two cords from above; the lower small one hangs from the upper */
 .top,.draft{position:relative;z-index:2}
-.wall,.page-head{overflow-x:clip}
+.wall,.page-head{overflow:clip} /* the cords end where the wall does; hidden only by the header they flashed over it */
+.signs .plate{will-change:transform} /* kept on: adding and removing it for each movement made the header flash too */
 .cords{position:absolute;left:14px;right:14px;bottom:calc(100% - 14px);height:13rem;pointer-events:none;border:solid color-mix(in srgb,var(--ink) 60%,var(--wall));border-width:0 2px}
 .plate-small+.plate-small .cords{height:calc(1.75rem + 28px)}
 /* The sign's previous side while it changes */
@@ -186,6 +187,10 @@ main>.page-head{background:var(--wall)}
 .where h2{margin-bottom:.9rem}
 .where>div+div:not([hidden]){margin-top:1.75rem}
 .where a{color:#fff}
+/* The number is what people come here for */
+.where .phone{display:inline-block;margin-top:.15rem;font:700 1.875rem/1.25 var(--sign)}
+.where [data-route]:not([hidden])~[data-route]{border-top:1px solid rgb(255 255 255/.28);padding-top:1.5rem}
+.where p:last-child{margin-bottom:0;text-wrap:balance}
 .where .button{background:var(--glaze);color:var(--link)}
 .where .button:hover{background:var(--card);text-decoration:underline}
 
@@ -278,6 +283,23 @@ main>.page-head{background:var(--wall)}
 .demo-done h2{font-size:3rem;margin-bottom:1rem}
 .demo-done h2:focus{outline:none}
 
+.done-picture{display:block;width:9.5rem;height:9.5rem;margin:0 0 1.25rem -1.1rem;overflow:visible}
+.done-disc{fill:var(--enamel)}
+.done-tooth{fill:#fff}
+.done-tick{fill:none;stroke:var(--enamel);stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
+.done-rays path{fill:none;stroke:var(--accent);stroke-width:5;visibility:hidden}
+.demo-when,.lead{text-wrap:balance}
+.demo-when{font:600 1.75rem/1.2 var(--sign);word-spacing:.05em}
+.demo form{scroll-margin-top:1rem}
+/* The greeting: a word and its tooth as one pair. The tooth stands on the line of the letters, its top is level with
+   the line above, and its right side with the edge of the text. Both are sized from the width of the sign */
+.plate-greeting.plate-was .plate-big{position:relative;font-size:4rem;font-size:min(25cqi,15.5rem);margin-bottom:0}
+.companion{--tall:calc(.8em + .906*clamp(1.5rem,3vw,2.375rem));position:absolute;right:0;bottom:.13em;height:var(--tall);overflow:visible}
+.companion-asleep{height:calc(var(--tall)*87/71)} /* a filled tooth has no outline around it */
+.companion-eyes,.companion-mouth,.companion-z{fill:none;stroke:var(--link);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.companion-z{stroke:var(--letters);stroke-width:2.8}
+.go,.nav-mark,.short{display:none}
+
 /* The arriving sign stays blank until its movement starts; it shows itself if the script never runs */
 [data-intro] .plate-main>*{animation:appear 0s 2.5s both}
 @keyframes appear{from{visibility:hidden}to{visibility:visible}}
@@ -343,7 +365,9 @@ main>.page-head{background:var(--wall)}
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   [data-plate]{view-transition-name:sign}
+  .guests [data-plate]{view-transition-name:none} /* the way to the staff entrance starts at the page foot, so the sign would come from nowhere */
   .top{view-transition-name:top}
+  @media (max-width:40rem){::view-transition-group(sign){clip-path:inset(-1rem -2rem -3rem)}} /* the travelling sign takes only a stub of its long cords along */
   ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
 }
 
@@ -410,11 +434,23 @@ main>.page-head{background:var(--wall)}
   .try-out,.try-out:not([open]){position:static;z-index:auto;width:auto;border-width:1px 0 0;border-radius:0;box-shadow:none;background:var(--tint)}
   .try-out[open] .fold{max-height:none}
 }
+/* Touch screens: what a mouse finds out by hovering has to be seen at once */
+@media (max-width:60rem){
+  .long{display:none}
+  .short{display:block;padding-right:1.9rem} /* room for the arrow */
+  .go{display:block;position:absolute;right:.9rem;bottom:1.15rem;width:1.5rem;height:1.5rem;fill:none;stroke:color-mix(in srgb,var(--letters) 60%,var(--face));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+}
+@media (pointer:coarse) and (min-width:40.01rem){
+  .top nav a{background-size:100% 1px}
+  .top nav a[aria-current]{background-size:100% 3px}
+}
+
 /* Phones held sideways and small tablets: the small signs hang beside the big one, as on a large screen */
 @media (min-width:40.01rem) and (max-width:60rem){
   .signs{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.1rem}
   .plate-main{grid-row:1/3}
   .signs .plate-small{padding:1.4rem 1.6rem}
+  .signs .plate-small .go{right:1.6rem;bottom:1.5rem}
   .signs .plate-small .cords{display:block}
   .signs .plate-small+.plate-small .cords{height:calc(1.1rem + 28px)}
   .visit{grid-template-columns:1.4fr 1fr}
@@ -434,18 +470,28 @@ main>.page-head{background:var(--wall)}
 @media (max-width:40rem){
   .roomy{display:none}
   h2{font-size:2rem}
+  /* Every name in the menu is underlined, the open page more strongly. The strong line slides to a tapped name */
   .top{padding-block:1rem .5rem;row-gap:.35rem}
+  .top nav{position:relative;width:auto}
+  .top nav a{background-size:100% 1px}
+  .top nav a[aria-current]{background-size:100% 3px}
+  .top nav:has(.nav-mark) a[aria-current]{background-size:100% 1px}
+  .nav-mark{display:block;position:absolute;left:0;bottom:0;height:3px;background:currentColor;pointer-events:none}
   .draft{padding-inline:.75rem;font-size:.9375rem}
-  .wall{padding:1rem 0 1.75rem}
+  .wall{padding:1.15rem 0 1.75rem}
   .signs{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem .85rem}
-  .plate-main{grid-column:1/-1;z-index:1;padding:2.1rem 1.9rem 1.9rem}
-  .signs .plate-small{justify-content:start;padding:1.5rem 1.35rem 1.4rem}
-  .signs .plate-small b{font-size:clamp(1.5rem,8vw,2.125rem)}
+  .plate-main{grid-column:1/-1;z-index:1;padding:1.85rem 1.5rem 1.6rem}
+  .signs .plate-small{justify-content:start;padding:1.75rem 1.1rem 1.15rem}
+  .signs .plate-small b{font-size:clamp(1.625rem,8.6vw,2.25rem)}
   .signs .plate-small span{margin-top:.3rem;font-size:1rem;line-height:1.3}
-  :is(.signs .plate,.page-head .plate-mini)::before{inset:11px}
-  :is(.signs .plate,.page-head .plate-mini)::after{background-size:24px 24px}
-  .plate-main>.cords{left:11px;right:11px;bottom:calc(100% - 11px)}
-  .signs .plate-small .cords,.signs .plate-small+.plate-small .cords{display:block;left:11px;right:11px;bottom:calc(100% - 11px);height:34rem}
+  .page-head .plate-mini::before{inset:11px}
+  .page-head .plate-mini::after{background-size:24px 24px}
+  /* No painted frames and screws on the home page: three signs at once shout over the words. Two small holes hold the cords */
+  .signs .plate::before{content:none}
+  .signs .plate::after{content:"";--hole:radial-gradient(circle,color-mix(in srgb,var(--deep) 75%,var(--wall)) 0 2.6px,color-mix(in srgb,var(--deep) 22%,var(--face)) 3.2px 4px,transparent 4.6px);background:var(--hole) 0 0/24px 24px no-repeat,var(--hole) 100% 0/24px 24px no-repeat}
+  .signs .plate-main>.cords,.signs .plate-small .cords{border-color:color-mix(in srgb,var(--ink) 45%,var(--wall))}
+  .plate-main>.cords{left:11px;right:11px;bottom:calc(100% - 12px)}
+  .signs .plate-small .cords,.signs .plate-small+.plate-small .cords{display:block;left:11px;right:11px;bottom:calc(100% - 12px);height:34rem}
   .notice{padding:1rem 1.15rem;gap:.4rem}
   .notice-when{font-size:1.5rem}
 
@@ -474,7 +520,7 @@ main>.page-head{background:var(--wall)}
   /* First the trouble, then where to go; the bar below leads there from the start */
   .alarm{margin-bottom:1.5rem;padding:.9rem 1.15rem}
   .pain{gap:2.25rem}
-  .where{order:0;padding:2.25rem 1.9rem 1.9rem}
+  .where{order:0;padding:2.1rem 1.9rem 2rem;scroll-margin-top:1rem}
   .symptoms summary{padding:.6rem 0;font-size:1.625rem}
   .tooth{width:3.5rem;height:3.5rem}
   .advice{padding-bottom:1.4rem}
@@ -518,6 +564,6 @@ main>.page-head{background:var(--wall)}
   .dock .dock-red span{color:var(--ink)}
   .dock a:active{background:var(--tint)}
 }
-@media (max-width:22.4rem){.top ul{gap:0 .7rem;font-size:.9375rem}}
+@media (max-width:22.4rem){.top ul{gap:0 .7rem;font-size:.9375rem}.signs .plate-small{padding-inline:.95rem .8rem}.signs .plate-small .short{padding-right:1.5rem}.go{right:.7rem}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 @media print{.top nav,.me,.dock,.draft,.try-out,.plate::after,.visit{display:none}.wall,.top,.page-head{background:none}}

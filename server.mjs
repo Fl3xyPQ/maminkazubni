@@ -25,7 +25,7 @@ const TYPES = {
 };
 const HEADERS = {
   'Content-Security-Policy': `${CSP}; connect-src 'self'; form-action 'self'; frame-ancestors 'none'`,
-  'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY',
+  'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'DENY',
   'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   ...(HTTPS && { 'Strict-Transport-Security': 'max-age=31536000' }),
