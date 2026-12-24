@@ -40,8 +40,10 @@ a:hover{text-decoration-thickness:2px}
 .name{margin-right:auto;color:inherit;text-decoration:none;line-height:1.2}
 .name b{display:block;font:700 1.875rem/1 var(--sign)}
 .top ul{display:flex;flex-wrap:wrap;gap:.25rem 2rem;list-style:none;margin:0;padding:0}
-.top nav a{display:block;padding:.35rem 0;color:inherit;font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
-.top nav a:hover,.top nav a[aria-current]{background-size:100% 2px}
+.top nav a{position:relative;display:block;padding:.35rem 0;color:inherit;font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.top nav a:not([aria-current]):hover{background-size:100% 2px}
+/* The open page is marked by a line of its own, so that it can travel to the next name when the page changes */
+.nav-mark{position:absolute;left:0;bottom:0;width:100%;height:2px;background:currentColor;pointer-events:none}
 /* Signed-in staff: the way back to the staff form, level with the menu */
 .me{position:relative;display:grid;place-items:center;width:2.125rem;height:2.125rem;margin-bottom:.2rem;border-radius:50%;color:var(--link);transition:background-color .25s}
 .me::before{content:"";position:absolute;inset:-.4rem}
@@ -68,7 +70,7 @@ a:hover{text-decoration-thickness:2px}
 /* Signs hang on two cords from above; the lower small one hangs from the upper */
 .top,.draft{position:relative;z-index:2}
 .wall,.page-head{overflow:clip} /* the cords end where the wall does; hidden only by the header they flashed over it */
-.signs .plate{will-change:transform} /* kept on: adding and removing it for each movement made the header flash too */
+.signs .plate-main{will-change:transform} /* kept on: adding and removing it for each movement made the header flash too */
 .cords{position:absolute;left:14px;right:14px;bottom:calc(100% - 14px);height:13rem;pointer-events:none;border:solid color-mix(in srgb,var(--ink) 60%,var(--wall));border-width:0 2px}
 .plate-small+.plate-small .cords{height:calc(1.75rem + 28px)}
 /* The sign's previous side while it changes */
@@ -77,10 +79,15 @@ a:hover{text-decoration-thickness:2px}
 .plate-label{font:600 clamp(1.5rem,3vw,2.375rem)/1.1 var(--sign);word-spacing:.05em}
 .plate-big{font:800 clamp(6rem,19vw,15.5rem)/.86 var(--sign);letter-spacing:-.012em;margin:.07em 0 .12em -.03em;font-variant-numeric:lining-nums;white-space:nowrap}
 .plate-sub{font:500 1.25rem/1.3 "Sofia Sans",sans-serif}
-.plate-small{justify-content:center;padding:2rem 2.5rem;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.plate-small{justify-content:center;padding:2rem 2.5rem;-webkit-tap-highlight-color:transparent}
 .plate-small b{font:700 clamp(2.25rem,4.2vw,3.25rem)/1 var(--sign)}
-@media (hover:hover){.plate-small:hover{transform:translateY(-3px)}}
-.plate-small:active{transform:translateY(1px)}
+@media (hover:hover) and (pointer:fine){
+  .signs .plate-small{will-change:transform;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .plate-small:hover{transform:translateY(-3px)}
+  .plate-small:active{transform:translateY(1px)}
+}
+/* Under a finger the sign only darkens and never moves: an iPhone stops drawing it for as long as it moves */
+@media (hover:none),(pointer:coarse){.plate-small:active{--face:color-mix(in srgb,var(--glaze) 88%,var(--deep))}}
 .plate-white{--face:var(--glaze);--letters:var(--link)}
 .plate-red{--face:var(--glaze);--letters:var(--alert)}
 .plate-mini{padding:1.9rem 2.25rem 1.7rem;min-width:19rem}
@@ -298,7 +305,7 @@ main>.page-head{background:var(--wall)}
 .companion-asleep{height:calc(var(--tall)*87/71)} /* a filled tooth has no outline around it */
 .companion-eyes,.companion-mouth,.companion-z{fill:none;stroke:var(--link);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .companion-z{stroke:var(--letters);stroke-width:2.8}
-.go,.nav-mark,.short{display:none}
+.go,.short{display:none}
 
 /* The arriving sign stays blank until its movement starts; it shows itself if the script never runs */
 [data-intro] .plate-main>*{animation:appear 0s 2.5s both}
@@ -367,8 +374,16 @@ main>.page-head{background:var(--wall)}
   [data-plate]{view-transition-name:sign}
   .guests [data-plate]{view-transition-name:none} /* the way to the staff entrance starts at the page foot, so the sign would come from nowhere */
   .top{view-transition-name:top}
-  @media (max-width:40rem){::view-transition-group(sign){clip-path:inset(-1rem -2rem -3rem)}} /* the travelling sign takes only a stub of its long cords along */
-  ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
+  ::view-transition-group(sign){clip-path:inset(-2.5rem -2rem -3rem)} /* the travelling sign takes only a stub of its long cords along */
+  @media (max-width:40rem){::view-transition-group(sign){clip-path:inset(-1rem -2rem -3rem)}}
+  .nav-mark{view-transition-name:mark}
+  ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.45,.05,.15,1)}
+  ::view-transition-group(root){animation-duration:.4s}
+  /* One solid line that changes only its place and length; from the home page, which has none, it is drawn from the left */
+  ::view-transition-old(mark),::view-transition-new(mark){width:100%;height:100%;object-fit:fill;mix-blend-mode:normal;animation:none}
+  ::view-transition-new(mark):only-child{transform-origin:0 50%;animation:draw .6s cubic-bezier(.45,.05,.15,1) both}
+  ::view-transition-old(mark):only-child{transform-origin:0 50%;animation:draw .35s cubic-bezier(.45,.05,.15,1) reverse both}
+  @keyframes draw{from{transform:scaleX(0)}}
 }
 
 @media (max-width:60rem){
@@ -442,7 +457,7 @@ main>.page-head{background:var(--wall)}
 }
 @media (pointer:coarse) and (min-width:40.01rem){
   .top nav a{background-size:100% 1px}
-  .top nav a[aria-current]{background-size:100% 3px}
+  .nav-mark{height:3px}
 }
 
 /* Phones held sideways and small tablets: the small signs hang beside the big one, as on a large screen */
@@ -472,11 +487,9 @@ main>.page-head{background:var(--wall)}
   h2{font-size:2rem}
   /* Every name in the menu is underlined, the open page more strongly. The strong line slides to a tapped name */
   .top{padding-block:1rem .5rem;row-gap:.35rem}
-  .top nav{position:relative;width:auto}
+  .top nav{width:auto}
   .top nav a{background-size:100% 1px}
-  .top nav a[aria-current]{background-size:100% 3px}
-  .top nav:has(.nav-mark) a[aria-current]{background-size:100% 1px}
-  .nav-mark{display:block;position:absolute;left:0;bottom:0;height:3px;background:currentColor;pointer-events:none}
+  .nav-mark{height:3px}
   .draft{padding-inline:.75rem;font-size:.9375rem}
   .wall{padding:1.15rem 0 1.75rem}
   .signs{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem .85rem}

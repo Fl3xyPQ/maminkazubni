@@ -80,7 +80,7 @@ export function renderPage(file, data, now, busy = {}, { setup = false, staff = 
   const draft = isDraft(data);
   const p = data.practice;
   const nav = Object.entries(PAGES).filter(([, x]) => x.nav).map(([f, x]) =>
-    `<li><a href="${f}"${f === file ? ' aria-current="page"' : ''}>${x.nav}</a></li>`).join('');
+    `<li><a href="${f}"${f === file ? ' aria-current="page"' : ''}>${x.nav}${f === file ? '<i class="nav-mark"></i>' : ''}</a></li>`).join('');
   // Only what the browser needs for live hours. Everything here is already public.
   const live = JSON.stringify({
     hours: data.hours, closures: data.closures, changes: data.changes,

@@ -2,6 +2,7 @@
 // prefers reduced motion, panels open natively and the sign simply changes its text.
 const { gsap } = window;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const mouse = matchMedia('(hover: hover) and (pointer: fine)');
 const moves = () => Boolean(gsap) && !calm.matches && !document.hidden; // browsers pause animation in hidden tabs
 
 gsap?.ticker.lagSmoothing(0); // on a slow device it drops frames instead of taking longer
@@ -15,7 +16,8 @@ function change(sign, was, delay = 0) {
   gsap.ticker.tick(); // start from this moment, even if the page was busy until now
   sign.append(was);
   const up = -(sign.getBoundingClientRect().bottom + scrollY + 20);
-  const others = document.querySelectorAll('.plate-small');
+  // Only beside a mouse: an iPhone stops drawing the small signs for as long as anything moves them
+  const others = mouse.matches ? document.querySelectorAll('.plate-small') : [];
   changing = gsap.timeline({
     delay,
     onComplete() {
@@ -141,26 +143,6 @@ function foldPanels() {
   });
 }
 
-/** Phones have no hovering, so the menu answers the finger: the mark slides under the tapped name while the page loads. */
-function menu() {
-  const nav = document.querySelector('.top nav');
-  const links = [...nav.querySelectorAll('a')];
-  const home = links.find((a) => a.hasAttribute('aria-current'));
-  const mark = document.createElement('i');
-  mark.className = 'nav-mark';
-  nav.append(mark);
-  const under = (a) => ({ left: `${((a.parentElement.offsetLeft - nav.firstElementChild.offsetLeft) / nav.offsetWidth) * 100}%`, width: `${(a.parentElement.offsetWidth / nav.offsetWidth) * 100}%` });
-  const rest = () => { gsap.killTweensOf(mark); gsap.set(mark, home ? { ...under(home), scaleX: 1 } : { scaleX: 0 }); };
-  rest();
-  document.fonts.ready.then(rest); // the lettering decides how wide each name is
-  addEventListener('pageshow', (e) => { if (e.persisted) rest(); }); // back to this page as it was left
-  links.forEach((a) => a.addEventListener('click', () => {
-    if (!moves()) return;
-    if (!home) gsap.set(mark, under(a));
-    gsap.to(mark, { ...under(a), scaleX: 1, duration: 0.35, ease: 'power3.out' });
-  }));
-}
-
 /** The arrow only leans the way it points. */
 const lean = (arrows, delay = 0) => gsap.to(arrows, { delay, stagger: 0.12, keyframes: [{ x: 3, duration: 0.25, ease: 'sine.out' }, { x: 0, duration: 0.5, ease: 'sine.inOut' }] });
 function arrows() {
@@ -255,7 +237,6 @@ function rollOutWeek() {
 export function start() {
   foldPanels();
   dock();
-  if (gsap) menu();
   if (moves()) arrows();
   arrive();
   if (!moves()) return;
