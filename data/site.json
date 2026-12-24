@@ -1,0 +1,72 @@
+{
+  "revision": 1,
+  "practice": {
+    "name": "MUDr. Eva Vyhnalová",
+    "street": "K. Čapka 91",
+    "town": "Bzenec",
+    "phone": "+420 777 800 722",
+    "email": "",
+    "ico": ""
+  },
+  "hours": [
+    [["08:00", "15:30"]],
+    [["08:00", "15:30"]],
+    [["08:00", "15:30"]],
+    [["12:00", "18:00"]],
+    [["08:00", "13:00"]],
+    [],
+    []
+  ],
+  "closedOnHolidays": true,
+  "announceDays": 21,
+  "closures": [
+    {
+      "from": "2026-12-24",
+      "to": "2027-01-03",
+      "reason": "Vánoční dovolená",
+      "substitute": { "name": "MUDr. Jan Vzorný", "address": "Vzorová 1, Vzorov", "phone": "+420 000 000 000" }
+    },
+    {
+      "from": "2027-02-15",
+      "to": "2027-02-19",
+      "reason": "Dovolená",
+      "substitute": { "name": "MUDr. Jan Vzorný", "address": "Vzorová 1, Vzorov", "phone": "+420 000 000 000" }
+    }
+  ],
+  "changes": [],
+  "emergency": {
+    "name": "Vzorová zubní pohotovost",
+    "address": "Vzorová 2, Vzorov",
+    "phone": "+420 000 000 000",
+    "hours": "Víkendy a svátky 8:00–13:00"
+  },
+  "booking": {
+    "url": "",
+    "locationId": "",
+    "staffId": "",
+    "services": [
+      { "name": "Akutní bolest", "minutes": 20, "serviceId": "", "urgent": true },
+      { "name": "Preventivní prohlídka", "minutes": 30, "serviceId": "", "urgent": false },
+      { "name": "Ošetření kazu", "minutes": 40, "serviceId": "", "urgent": false },
+      { "name": "Dentální hygiena", "minutes": 60, "serviceId": "", "urgent": false }
+    ]
+  },
+  "insurers": ["VZP (111)", "VoZP (201)", "ČPZP (205)", "OZP (207)", "ZPŠ (209)", "ZP MV ČR (211)", "RBP (213)"],
+  "prices": [
+    { "name": "Preventivní prohlídka", "price": "hradí pojišťovna", "note": "V rozsahu, na který máte nárok" },
+    { "name": "Dentální hygiena", "price": "1 200 Kč", "note": "" },
+    { "name": "Bílá výplň", "price": "od 1 000 Kč", "note": "Podle velikosti" },
+    { "name": "Keramická korunka", "price": "od 6 000 Kč", "note": "Včetně práce laboratoře" },
+    { "name": "Bělení zubů", "price": "od 3 500 Kč", "note": "" }
+  ],
+  "photos": {},
+  "confirmed": {
+    "address": false,
+    "closures": false,
+    "emergency": false,
+    "advice": false,
+    "booking": false,
+    "prices": false,
+    "insurers": false
+  }
+}

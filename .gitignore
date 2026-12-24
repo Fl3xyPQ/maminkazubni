@@ -1,0 +1,9 @@
+# Never upload: password, sign-in log, old versions, local state.
+# From data/ only the public details and the photos may go online.
+data/*
+!data/site.json
+!data/photos/
+dist/
+node_modules/
+.claude/settings.local.json
+.env*

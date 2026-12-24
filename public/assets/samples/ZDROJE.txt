@@ -1,0 +1,10 @@
+Zkušební fotky pro pracovní verzi webu. Nejsou z ordinace v Bzenci.
+Z hotového webu zmizí samy (build je po potvrzení údajů vynechá).
+Všechny jsou z Unsplash, licence https://unsplash.com/license (volné použití, bez povinnosti uvádět autora).
+
+vchod     https://unsplash.com/photos/a-blue-door-is-on-the-side-of-a-white-building-s0EHQb4uAZk
+doktorka  https://unsplash.com/photos/gloved-hand-holding-dental-examination-tools-98eodnv1abo
+cekarna   https://unsplash.com/photos/modern-waiting-room-with-chairs-and-inspirational-sign-pxOQ-P97sA8
+kreslo    https://unsplash.com/photos/a-dental-room-with-a-desk-and-chairs-Fdku_oMrDvk
+recepce   https://unsplash.com/photos/a-hospital-room-with-medical-equipment-in-it-yJsMOVwazRU
+detail    https://unsplash.com/photos/dental-mirror-in-clinical-office-rubu_NvklJE

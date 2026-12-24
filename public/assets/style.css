@@ -1,0 +1,388 @@
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Sofia Sign";src:url(fonts/sofia-sans-extra-condensed-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Sofia Sign";src:url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+
+/* Colours, "Klidná hladina". wall: main surface, tint: its light version, paper: page, card: raised paper,
+   accent: the warm coral (opening hours in the week, gums, phone icon, footer edge),
+   enamel: signs and buttons with white text, link: the same blue used for text and icons, deep: footer,
+   glaze: light signs, alert: emergencies only, alarm: buttons for emergencies */
+:root{--wall:#b7dbd7;--tint:#e1f1ef;--paper:#fbfefd;--card:#ffffff;--accent:#f9cac1;--enamel:#11527a;--link:#11527a;--deep:#0a3a58;--glaze:#ffffff;--ink:#0f2b3c;--line:#c9e0dd;--alert:#ad1f27;--alarm:#ad1f27}
+
+:root{--sign:"Sofia Sign","Arial Narrow",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;background:var(--paper);color:var(--ink);font:400 1.1875rem/1.55 "Sofia Sans",Verdana,sans-serif}
+main{flex:1 0 auto;display:flex;flex-direction:column}
+main>*{flex:none}
+main>:last-child{flex:1 0 auto}
+h1,h2{font-family:var(--sign);font-weight:700;line-height:1;word-spacing:.05em;margin:0;text-wrap:balance}
+h2{font-size:2.25rem}
+p{margin:0 0 .75em;max-width:60ch}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 2.5rem,76rem);margin-inline:auto}
+.phone{white-space:nowrap;font-weight:700}
+.phone-big{font:700 3.25rem/1.1 var(--sign);text-decoration:none}
+.phone-big:hover{text-decoration:underline}
+.small{font-size:1rem}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:9;background:var(--card);padding:.6rem 1rem}
+.skip:focus{top:1rem}
+.sample{display:inline-block;font:500 .875rem/1.35 "Sofia Sans",sans-serif;color:var(--ink);background:var(--card);border:1px dashed var(--ink);border-radius:3px;padding:0 .4em;vertical-align:middle;white-space:nowrap}
+.draft{margin:0;max-width:none;padding:.4rem 1.25rem;background:var(--deep);color:#fff;font-size:1rem;text-align:center}
+
+/* Header sits on the wall */
+.top{background:var(--wall);display:flex;flex-wrap:wrap;align-items:end;gap:.75rem 2rem;padding:1.75rem max(1.25rem,calc((100% - 76rem)/2)) 1.5rem}
+.name{margin-right:auto;color:inherit;text-decoration:none;line-height:1.2}
+.name b{display:block;font:700 1.875rem/1 var(--sign)}
+.top ul{display:flex;flex-wrap:wrap;gap:.25rem 2rem;list-style:none;margin:0;padding:0}
+.top nav a{display:block;padding:.35rem 0;color:inherit;font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.top nav a:hover,.top nav a[aria-current]{background-size:100% 2px}
+/* Signed-in staff: the way back to the staff form, level with the menu */
+.me{position:relative;display:grid;place-items:center;width:2.125rem;height:2.125rem;margin-bottom:.2rem;border-radius:50%;color:var(--link);transition:background-color .25s}
+.me::before{content:"";position:absolute;inset:-.4rem}
+.me svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.me:hover{background:var(--tint)}
+
+/* The wall and its enamel signs */
+.wall{background:var(--wall);border-bottom:1.25rem solid var(--enamel);margin-top:-1px;padding:1.5rem 0 4.5rem}
+.signs{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:1.75rem}
+.plate{
+  --face:var(--enamel);--letters:#fff;--shade:color-mix(in srgb,var(--deep) 45%,transparent);
+  position:relative;display:flex;flex-direction:column;margin:0;border-radius:10px;color:var(--letters);text-decoration:none;
+  background:radial-gradient(48% 55% at 42% 0,rgb(255 255 255/.13),transparent 72%),var(--face);
+  box-shadow:inset 0 1px 1px rgb(255 255 255/.5),inset 0 -3px 6px color-mix(in srgb,var(--deep) 22%,transparent),0 1px 0 var(--shade),0 2px 5px color-mix(in srgb,var(--deep) 22%,transparent),0 22px 30px -20px var(--shade);
+}
+.plate::before{content:"";position:absolute;inset:14px;border:2px solid currentColor;border-radius:2px;pointer-events:none}
+/* Four screws; a ring of plate colour breaks the painted line around each */
+.plate::after{
+  --screw:radial-gradient(circle,#8b8a80 0 1px,#efede5 1.5px 4px,#77766c 4.5px 5.2px,var(--face) 5.7px 11px,transparent 11.5px);
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--screw) 0 0/30px 30px no-repeat,var(--screw) 100% 0/30px 30px no-repeat,var(--screw) 0 100%/30px 30px no-repeat,var(--screw) 100% 100%/30px 30px no-repeat;
+}
+.plate[data-state=closed]{--face:var(--glaze);--letters:var(--link)}
+/* Signs hang on two cords from above; the lower small one hangs from the upper */
+.top,.draft{position:relative;z-index:2}
+.wall,.page-head{overflow-x:clip}
+.cords{position:absolute;left:14px;right:14px;bottom:calc(100% - 14px);height:13rem;pointer-events:none;border:solid color-mix(in srgb,var(--ink) 60%,var(--wall));border-width:0 2px}
+.plate-small+.plate-small .cords{height:calc(1.75rem + 28px)}
+/* The sign's previous side while it changes */
+.plate-was{position:absolute;inset:0;z-index:1;min-height:0!important;min-width:0!important;overflow:hidden;pointer-events:none}
+.plate-main{grid-row:1/3;justify-content:center;padding:3rem 3.5rem 2.75rem;min-height:29rem}
+.plate-label{font:600 clamp(1.5rem,3vw,2.375rem)/1.1 var(--sign);word-spacing:.05em}
+.plate-big{font:800 clamp(6rem,19vw,15.5rem)/.86 var(--sign);letter-spacing:-.012em;margin:.07em 0 .12em -.03em;font-variant-numeric:lining-nums;white-space:nowrap}
+.plate-sub{font:500 1.25rem/1.3 "Sofia Sans",sans-serif}
+.plate-small{justify-content:center;padding:2rem 2.5rem;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.plate-small b{font:700 clamp(2.25rem,4.2vw,3.25rem)/1 var(--sign)}
+.plate-small:hover{transform:translateY(-3px)}
+.plate-small:active{transform:translateY(1px)}
+.plate-white{--face:var(--glaze);--letters:var(--link)}
+.plate-red{--face:var(--glaze);--letters:var(--alert)}
+.plate-mini{padding:1.9rem 2.25rem 1.7rem;min-width:19rem}
+.plate-mini .plate-label{font-size:1.375rem}
+.plate-mini .plate-big{font-size:4.75rem}
+.plate-mini .plate-sub{font-size:1.0625rem}
+.notice{grid-column:1/-1;background:var(--tint);padding:1.25rem 1.75rem;display:flex;flex-wrap:wrap;gap:.25rem 2.5rem;align-items:baseline}
+.notice p{margin:0;max-width:none}
+.notice-when{font:500 1.75rem/1.15 var(--sign)}
+.notice-when b{font-weight:700}
+.notice-changes{flex-direction:column;gap:.6rem}
+
+/* Regular week as bars on one time axis */
+.week-section{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:3rem 5rem;padding:6.5rem 0}
+.week-section h2{margin-bottom:1.75rem}
+.week{width:100%;border-collapse:collapse;table-layout:fixed}
+.week th{width:6.75rem;text-align:left;font-weight:400;padding:0}
+.week td{padding:.25rem 0}
+.track{position:relative;height:2.6rem}
+.bar{position:absolute;inset-block:0;color:#0f2b3c;display:flex;align-items:center;padding-left:.85rem;font-weight:500;white-space:nowrap;overflow:hidden}
+.bar::before{content:"";position:absolute;inset:0;z-index:0;background:var(--accent);transform:scaleX(var(--fill,1));transform-origin:0 50%}
+.bar span{position:relative}
+.shut{display:block;line-height:2.6rem}
+.today th{font-weight:700}
+.today .bar{color:#fff;font-weight:600}
+.today .bar::before{background:var(--enamel)}
+.now{position:absolute;inset-block:-.3rem;width:3px;background:var(--alert);outline:2px solid var(--paper)}
+.ticks{padding-left:6.75rem;font-size:1rem}
+.ticks div{position:relative;height:1.75rem;margin-top:.5rem;border-top:1px solid var(--line);padding-top:.35rem}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+.closures{list-style:none;margin:0 0 1.5rem;padding:0}
+.closures li{padding:.9rem 0;border-bottom:1px solid var(--line)}
+.closures li:first-child{padding-top:0}
+.closures b{display:block;font:600 1.75rem/1.15 var(--sign)}
+
+/* Photos */
+.photo{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.photo-empty{display:grid;place-items:center;text-align:center;background:var(--tint);padding:1rem;box-shadow:inset 0 0 0 1px var(--line)}
+.photo-empty p{margin:0}
+.photo-sample{position:relative;overflow:hidden}
+.photo-sample img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-sample .sample{position:absolute;right:.75rem;top:.75rem}
+[data-photos=off] .photo-sample :is(img,.sample){display:none}
+.visit{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}
+main>.visit{background:var(--enamel);color:#fff}
+.visit .photo-wide{aspect-ratio:auto;min-height:36rem;color:var(--ink)}
+.visit-text{align-self:end;padding:3.5rem 2.75rem;grid-column:2}
+.visit h2{font-size:clamp(2.5rem,4vw,3.75rem);margin-bottom:1.25rem}
+.visit-plain{grid-template-columns:1fr}
+.visit-plain .visit-text{grid-column:1;width:min(100%,78.5rem);margin-inline:auto;padding:3.5rem 1.25rem}
+.visit a{color:#fff;font-weight:500}
+
+/* Folding panels */
+.answers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:1.5rem 5rem;padding:6.5rem 0 7rem}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.answers details,.symptoms details{border-bottom:1px solid var(--line)}
+.answers summary{display:flex;align-items:center;gap:1rem;padding:1.15rem 0;font-weight:500;font-size:1.375rem;line-height:1.3}
+.answers summary::after,.symptoms summary::after{content:"";flex:none;margin:0 .3rem 0 auto;width:.65rem;height:.65rem;border:solid var(--link);border-width:0 2px 2px 0;transform:translateY(-25%) rotate(45deg);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+details[open]:not(.closing)>summary::after{transform:translateY(25%) rotate(225deg)}
+.answers .fold p{margin:0;padding:0 0 1.5rem}
+
+/* Inner pages: the wall continues, with a small live sign on it */
+.page-head{background:var(--wall);border-bottom:1.25rem solid var(--enamel);margin-top:-1px;padding:2.5rem 0 3.25rem}
+main>.page-head{background:var(--wall)}
+.page-head .wrap{display:flex;justify-content:space-between;align-items:end;gap:2.5rem 4rem}
+.page-head h1{font-size:clamp(3.5rem,8.5vw,7rem);line-height:.9}
+.lead{font-size:1.375rem;margin:1.25rem 0 0;max-width:34ch}
+.page{padding:4.5rem 0 5.5rem}
+.split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:3rem 5rem;align-items:start}
+.split h2{margin:0 0 .6rem}
+.split p+h2{margin-top:2.5rem}
+.text h2{margin:2.5rem 0 .6rem}
+.button{display:inline-block;background:var(--enamel);color:#fff;font-weight:600;text-decoration:none;padding:.75rem 1.4rem;border-radius:4px;white-space:nowrap;transition:background-color .25s}
+.button:hover{background:var(--deep)}
+.button-red{background:var(--alarm)}
+.button-red:hover{background:color-mix(in srgb,var(--alarm),#000 20%)}
+
+.alarm{border-left:6px solid var(--alert);background:var(--card);padding:1.1rem 1.5rem;max-width:none;margin-bottom:3.5rem}
+.alarm b{color:var(--alert)}
+.alarm a{display:inline-block;padding:.02em .5em;border-radius:4px;background:var(--alarm);color:#fff;text-decoration:none;line-height:1.35}
+.alarm a:hover{background:color-mix(in srgb,var(--alarm),#000 20%)}
+.pain{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:3rem 5rem;align-items:start}
+.symptoms details:first-child{border-top:1px solid var(--line)}
+.symptoms summary{display:flex;align-items:center;gap:1.5rem;font:600 clamp(1.625rem,3vw,2.125rem)/1.1 var(--sign);word-spacing:.05em;padding:.9rem 0}
+.symptoms summary:hover{color:var(--link)}
+.symptoms .small{margin-top:1.5rem}
+.tooth{width:5rem;height:5rem;flex:none;overflow:hidden;border-radius:4px}
+.t-tooth{fill:var(--card);stroke:var(--link);stroke-width:3;stroke-linejoin:round}
+.t-gum{fill:var(--accent)}
+.t-hole{fill:var(--link)}
+.t-red{stroke:var(--alert);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.t-drop{fill:var(--alert)}
+.advice{padding:.25rem 0 1.75rem 6.5rem}
+.advice ul{margin:0 0 1.1rem;padding-left:1.1rem;display:grid;gap:.6rem;max-width:58ch}
+.advice li::marker{color:var(--link)}
+.advice p{margin:0}
+.where{position:sticky;top:1.5rem;padding:2.75rem 2.5rem 2.25rem}
+.where h2{margin-bottom:.9rem}
+.where>div+div:not([hidden]){margin-top:1.75rem}
+.where a{color:#fff}
+.where .button{background:var(--glaze);color:var(--link)}
+.where .button:hover{background:var(--card);text-decoration:underline}
+
+/* Appointment card with a tear-off stub */
+.slip{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);background:var(--card);box-shadow:0 1px 2px color-mix(in srgb,var(--deep) 25%,transparent),0 28px 40px -30px color-mix(in srgb,var(--deep) 60%,transparent)}
+.slip ul{list-style:none;margin:0;padding:2rem 3rem}
+.slip li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1.5rem;padding:1.5rem 0}
+.slip li+li{border-top:1px solid var(--line)}
+.slip li b{display:block;font:600 2.125rem/1.1 var(--sign)}
+.stub{position:relative;padding:3.5rem 2.75rem;border-left:2px dashed var(--line)}
+.stub::before,.stub::after{content:"";position:absolute;left:-13px;width:24px;height:12px;background:var(--paper)}
+.stub::before{top:-1px;border-radius:0 0 12px 12px}
+.stub::after{bottom:-1px;border-radius:12px 12px 0 0}
+.stub h2{font-size:1.875rem;margin-bottom:.5rem}
+.stub p+h2{margin-top:2rem}
+
+/* Prices with leader lines, as on a printed menu */
+.prices{width:100%;border-collapse:collapse}
+.prices th,.prices td{padding:1.15rem 0;text-align:left;vertical-align:baseline;font-weight:400}
+.prices tr{border-bottom:1px solid var(--line)}
+.prices th b{font:600 1.875rem/1.1 var(--sign);display:block}
+.prices th span{font-size:1.0625rem}
+/* First price and the heading beside it share one line */
+.prices tr:first-child>*{padding-top:0}
+.price-split h2{font:600 1.875rem/1.1 var(--sign)}
+.prices td{text-align:right;font:600 1.875rem/1.1 var(--sign);padding-left:1.5rem}
+.plain{list-style:none;margin:1rem 0 0;padding:0}
+.plain li{padding:.55rem 0;border-bottom:1px solid var(--line)}
+
+/* Practice: portrait beside contact, then wide rooms */
+.practice{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3rem 6rem;align-items:center}
+.practice h2{margin:0 0 .6rem}
+.practice :is(p,.call)+h2{margin-top:2.75rem}
+.photo-tall{aspect-ratio:4/5}
+.photo-pair{display:grid;grid-template-columns:1.6fr 1fr;gap:1.75rem;margin-top:5rem}
+.photo-pair .photo{height:32rem;aspect-ratio:auto}
+
+/* Phone button: a desk phone on an enamel button, with the time somebody will answer */
+.call{display:inline-flex;align-items:center;gap:1rem;max-width:100%;padding:.55rem 1.5rem .55rem .6rem;border-radius:8px;background:var(--enamel);color:#fff!important;text-decoration:none;line-height:1.2;
+  box-shadow:inset 0 1px 1px rgb(255 255 255/.45),inset 0 -2px 4px color-mix(in srgb,var(--deep) 40%,transparent),0 12px 18px -12px color-mix(in srgb,var(--deep) 75%,transparent);transition:background-color .25s,transform .2s}
+.call:hover{background:var(--deep)}
+.call:active{transform:translateY(1px)}
+.call-icon{display:grid;place-items:center;flex:none;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--accent);color:#0f2b3c}
+.call-text>*{display:block}
+.call-text b{font:700 1.625rem/1.15 var(--sign);white-space:nowrap}
+.call-text span{font-size:1rem}
+.handset{width:2.3rem;height:2.3rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;overflow:visible}
+.handset-body{stroke-width:9;transform-origin:12px 40px}
+.handset-screen{stroke-width:4.5}
+.handset-keys{stroke-width:3.6}
+.where .call{background:var(--glaze);color:var(--link)!important}
+.where .call:hover{background:var(--card)}
+.button .handset{width:1.5em;height:1.5em;margin:-.3em .45em -.3em -.35em;vertical-align:middle}
+.stub .call{margin:.5rem 0 0}
+.stub .call+h2{margin-top:2rem}
+@media (prefers-reduced-motion:no-preference){
+  :is(.call,.button):is(:hover,:focus-visible) .handset-body{animation:ring .7s ease-in-out}
+}
+@keyframes ring{35%,60%{transform:translate(-1px,-4px) rotate(-7deg)}}
+
+/* How full the next days are, folded away under the week */
+.busy{margin-top:2rem;border-block:1px solid var(--line)}
+.busy summary{display:flex;align-items:center;padding:1rem 0;font-weight:500;font-size:1.25rem}
+.busy summary::after{content:"";margin:0 .3rem 0 auto;width:.65rem;height:.65rem;border:solid var(--link);border-width:0 2px 2px 0;transform:translateY(-25%) rotate(45deg);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.busy ul{list-style:none;margin:0;padding:0 0 .5rem}
+.busy li{display:grid;grid-template-columns:5.3rem minmax(4rem,14rem) 1fr;gap:1.45rem;align-items:center;padding:.4rem 0}
+.busy i{height:.8rem;border-radius:.4rem;background:linear-gradient(var(--link),var(--link)) 0/33% 100% no-repeat,var(--tint);overflow:hidden}
+.busy [data-level="1"] i{background-size:66% 100%,auto}
+.busy [data-level="2"] i{background-size:97% 100%,auto}
+.busy p{padding-bottom:1rem;margin:0}
+
+/* Trial booking form (draft only) */
+.demo form{padding:3rem}
+.demo fieldset{border:0;margin:0 0 2.75rem;padding:0;min-width:0}
+.demo legend{font:600 2.125rem/1.1 var(--sign);padding:0;margin-bottom:1rem}
+.picks{display:flex;flex-wrap:wrap;gap:.6rem}
+.pick{position:relative;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0}
+.pick span{display:block;padding:.55rem 1.1rem;border:2px solid var(--line);border-radius:5px;font-weight:500;transition:background-color .2s,border-color .2s}
+.pick:hover span{border-color:var(--link)}
+.pick input:checked+span{background:var(--enamel);border-color:var(--enamel);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.demo-days{display:grid;gap:1.5rem}
+.demo-days b{display:block;margin-bottom:.6rem}
+.demo-days b::first-letter{text-transform:uppercase}
+.demo-fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.demo-fields label{font-weight:500}
+.demo-fields input{display:block;width:100%;font:inherit;color:inherit;padding:.6rem .8rem;border:2px solid var(--line);border-radius:5px;background:var(--card)}
+.demo button{border:0;font-size:1.1875rem;font-family:inherit;cursor:pointer}
+.demo-done h2{font-size:3rem;margin-bottom:1rem}
+.demo-done h2:focus{outline:none}
+
+/* The arriving sign stays blank until its movement starts; it shows itself if the script never runs */
+[data-intro] .plate-main>*{animation:appear 0s 2.5s both}
+@keyframes appear{from{visibility:hidden}to{visibility:visible}}
+
+.plinth{border-top:.9rem solid var(--accent);background:var(--deep);color:#fff;padding:3.5rem 0 4rem}
+.plinth .wrap{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:1.5rem 3rem}
+/* The quiet way in for the staff: a key with a tooth for its head */
+.key{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.staff{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin:-.4rem -.6rem 0 0;border-radius:50%;opacity:.7;transition:opacity .25s,background-color .25s}
+.staff .key{width:1.9rem;height:1.9rem}
+.staff:is(:hover,:focus-visible){opacity:1;background:rgb(255 255 255/.14)}
+
+/* Staff entrance: a welcome for whoever finds it */
+.entry .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem 5rem;align-items:center}
+.entry{padding:2.5rem 0 5rem}
+.entry .key-big{width:6.5rem;height:6.5rem;margin:0 0 1.25rem -1.4rem;stroke-width:1.7;color:var(--link)}
+.entry h1{font-size:clamp(3.25rem,7vw,5.75rem);line-height:.92;margin-bottom:1.25rem}
+.entry .lead{max-width:30rem}
+.entry-sign{--face:var(--card);--letters:var(--ink);padding:2.9rem 2.75rem 2.6rem}
+.entry-sign::before{color:var(--link)}
+.entry-sign h2{margin-bottom:.35rem}
+.entry-sign label{display:block;font-weight:600;margin:.9rem 0 .3rem}
+.secret{display:flex;border:2px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:6px;background:var(--paper)}
+.secret:focus-within{border-color:var(--link);outline:3px solid color-mix(in srgb,var(--link) 35%,transparent)}
+.secret input{flex:1;min-width:0;height:3rem;padding:0 .8rem;border:0;outline:0;background:none;color:inherit;font:inherit}
+.secret button{border:0;background:none;color:var(--link);font:600 1rem/1 "Sofia Sans",sans-serif;padding:0 .9rem;min-width:5rem;cursor:pointer}
+.entry-sign .button{width:100%;margin-top:1.1rem;border:0;font-family:inherit;font-size:1.1875rem;cursor:pointer}
+.entry-sign .button:disabled{opacity:.6;cursor:default}
+.entry-error{margin:.7rem 0 0;color:var(--alert);font-weight:600}
+.entry-error:empty{display:none}
+.guests{padding:4rem 0 5rem}
+.guests h2{margin-bottom:1.75rem}
+.guests .ways{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:1.75rem}
+.guests .cords{display:none}
+.guests .plate{justify-content:center;min-width:0}
+.plinth p{margin:0}
+.plinth a{color:#fff}
+
+/* Draft only: try out states of the site */
+.try-out{position:fixed;z-index:8;right:1rem;bottom:1rem;width:min(18rem,calc(100% - 2rem));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 6px rgb(0 0 0/.2),0 18px 40px -12px rgb(0 0 0/.45);font-size:1rem;line-height:1.3}
+.try-out:not([open]){width:auto}
+.try-out summary{padding:.8rem 1rem;font-weight:600}
+.try-out .fold-in{padding:0 .5rem .6rem}
+.try-out[open] .fold{max-height:calc(100vh - 6rem);overflow-y:auto}
+.try-out :is(button,a){display:flex;align-items:center;width:100%;min-height:2.75rem;padding:.35rem .5rem;border:0;border-radius:5px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.try-out :is(button,a):hover{background:var(--tint)}
+.try-out button[aria-pressed=true]{background:var(--tint);font-weight:600}
+.try-out p{margin:.4rem .5rem .2rem}
+.try-out hr{border:0;border-top:1px solid var(--line);margin:.5rem}
+
+
+/* Pages flow into one another; the hours sign travels between them */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  [data-plate]{view-transition-name:sign}
+  .top{view-transition-name:top}
+  ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
+}
+
+@media (max-width:60rem){
+  .signs,.week-section,.visit,.answers,.split,.pain,.plinth .wrap,.entry .wrap,.guests .ways,.photo-pair,.practice,.slip{grid-template-columns:minmax(0,1fr)}
+  .signs{grid-template-rows:none;gap:1.1rem}
+  .plate-main{grid-row:auto;min-height:0;padding:2.5rem 2.1rem 2.25rem}
+  .plate-main .plate-big{font-size:clamp(4rem,24.5vw,13rem)}
+  .plate-small{padding:1.7rem 2.1rem}
+  :is(.plate-small,.plate-mini) .cords{display:none}
+  .wall{padding-bottom:2.75rem;border-bottom-width:.9rem}
+  .week-section,.answers{padding:3.75rem 0}
+  .busy li{grid-template-columns:4rem 7.6rem 1fr;gap:.9rem}
+  .entry{padding:1.25rem 0 3rem}
+  .entry .key-big{width:4.5rem;height:4.5rem;margin:0 0 .75rem -1rem}
+  .entry .cords{display:none}
+  .entry-sign{padding:2.4rem 2rem 2.2rem}
+  .guests{padding:2.75rem 0 5.5rem}
+  .guests .ways{gap:1.1rem}
+  .staff{margin:-.5rem 0 0 -.6rem}
+  .page-head{padding:1.25rem 0 2.25rem;border-bottom-width:.9rem}
+  .page-head .wrap{flex-direction:column;align-items:stretch;gap:1.75rem}
+  .plate-mini{min-width:0;padding:1.6rem 1.9rem 1.4rem}
+  .plate-mini .plate-big{font-size:3.5rem}
+  main:has(.pain) .plate-mini{display:none} /* help comes first; hours are in the box below */
+  .page{padding:2.75rem 0 4.5rem}
+  .alarm{margin-bottom:2.25rem}
+  .visit .photo-wide{min-height:18rem}
+  .visit-text{grid-column:auto;padding:2.5rem 1.25rem}
+  .where{position:relative;top:0;order:-1}
+  .slip ul{padding:1rem 1.5rem}
+  .slip li{flex-wrap:nowrap}
+  .demo form{padding:2rem 1.5rem}
+  .demo-fields{grid-template-columns:1fr}
+  .stub{border-left:0;border-top:2px dashed var(--line);padding:2.25rem 1.5rem}
+  .stub::before,.stub::after{top:-13px;bottom:auto;width:12px;height:24px}
+  .stub::before{left:-1px;border-radius:0 12px 12px 0}
+  .stub::after{left:auto;right:-1px;border-radius:12px 0 0 12px}
+  .photo-tall{max-height:32rem}
+  .photo-pair{margin-top:2.5rem}
+  .photo-pair .photo{height:18rem}
+}
+@media (max-width:30rem){
+  body{font-size:1.125rem}
+  .top{padding-block:1.25rem .9rem}
+  .top nav{width:100%;order:1}
+  .me{align-self:center;margin:0}
+  .top ul{gap:0 .85rem;font-size:1.0625rem}
+  .week th{width:4.9rem}
+  .ticks{padding-left:4.9rem}
+  .bar{padding-left:.5rem;font-size:1rem}
+  .symptoms summary{gap:1rem}
+  .tooth{width:4.25rem;height:4.25rem}
+  .advice{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+@media print{.top nav,.me,.draft,.try-out,.plate::after,.visit{display:none}.wall,.top,.page-head{background:none}}

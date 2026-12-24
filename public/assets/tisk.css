@@ -1,0 +1,47 @@
+/* The door notice: one A4 sheet. Colours are in lines and lettering only, so it needs little ink
+   and stays readable from a black-and-white printer. --s shrinks the lettering when a text is long. */
+@page{size:A4 portrait;margin:0}
+body{background:var(--wall);display:block}
+.tools{width:min(100% - 2.5rem,210mm);margin:0 auto;padding:2rem 0 1.5rem;display:flex;justify-content:space-between;align-items:end;gap:1.5rem 3rem}
+.tools ul{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.15rem}
+.tools nav a{color:inherit;text-decoration:none;display:inline-block;padding:.3rem 0}
+.tools nav a:hover{text-decoration:underline}
+.tools nav a[aria-current]{font-weight:700;border-bottom:2px solid}
+.tools p{margin:.9rem 0 0}
+.tools .do{flex:none;margin:0;display:grid;gap:.9rem;justify-items:center}
+.tools button{border:0;font-family:inherit;font-size:1.1875rem;cursor:pointer}
+.unsure{font-size:1rem}
+
+.sheet{--s:1;position:relative;width:210mm;height:296mm;margin:0 auto 3rem;background:#fff;color:var(--link);overflow:hidden;box-shadow:0 1px 2px color-mix(in srgb,var(--deep) 25%,transparent),0 28px 40px -20px color-mix(in srgb,var(--deep) 60%,transparent)}
+/* The painted line and four screws of the sign, drawn as lines so they print clean */
+.frame{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--link);stroke-width:.8}
+.frame .dot{fill:var(--link);stroke:none}
+.face{position:absolute;inset:15mm;padding:14mm 14mm 11mm;display:flex;flex-direction:column}
+.sheet p{margin:0;max-width:none}
+.sheet header{margin-block:auto}
+.label{font:600 calc(var(--s)*13mm)/1.05 var(--sign);text-wrap:balance}
+.sheet h1{font:800 calc(var(--s)*57mm)/.9 var(--sign);letter-spacing:-.012em;margin:.06em 0 .1em -.03em;white-space:nowrap;width:max-content;font-variant-numeric:lining-nums}
+.sheet h1.hours{font-size:calc(var(--s)*38mm)}
+.when{font:700 calc(var(--s)*17mm)/1.02 var(--sign);text-wrap:balance}
+.next{font:500 calc(var(--s)*6.6mm)/1.3 "Sofia Sans",sans-serif;color:var(--ink);margin-top:calc(var(--s)*4mm)!important}
+.help{display:grid;grid-template-columns:1fr 1fr;gap:10mm;border-top:1.6mm solid var(--accent);padding-top:7mm;margin-bottom:9mm;color:var(--ink);font-size:calc(var(--s)*4.7mm);line-height:1.35;overflow-wrap:anywhere;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.help-one{grid-template-columns:1fr}
+.help section{display:flex;flex-direction:column}
+.help h2{font-size:calc(var(--s)*8mm);color:var(--link);margin-bottom:3mm}
+.who{font-weight:700}
+.sheet .number{margin-top:auto;padding-top:2.5mm;font:700 calc(var(--s)*11.5mm)/1 var(--sign);color:var(--link);white-space:nowrap}
+.sheet footer{display:flex;align-items:baseline;gap:4mm;border-top:.4mm solid var(--link);padding-top:5mm;font-size:4.7mm;line-height:1}
+.sheet footer b{font:700 7.5mm/1 var(--sign)}
+.tel{margin-left:auto;font:700 7.5mm/1 var(--sign);white-space:nowrap}
+/* One contact alone: its number stands on the right, above the phone of the practice */
+.sheet .help-one section{display:grid;grid-template-columns:1fr auto;column-gap:10mm}
+.sheet .help-one :is(h2,p){grid-column:1}
+.sheet .help-one .number{grid-area:1/2/-1;grid-row:1/span 4;align-self:end}
+.sheet .sample{font-size:3.4mm;margin-left:1.5mm}
+
+@media (max-width:52rem){.tools{flex-direction:column;align-items:start}.tools .do{grid-auto-flow:column;align-items:center}body{overflow-x:auto}}
+@media print{
+  html,body{background:none;min-height:0}
+  .tools{display:none}
+  .sheet{margin:0;box-shadow:none;break-inside:avoid}
+}
